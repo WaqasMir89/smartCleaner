@@ -1,0 +1,150 @@
+<AndroidCleanerRoot>:
+    spacing: dp(10)
+    padding: dp(10)
+
+    BoxLayout:
+        size_hint_y: None
+        height: dp(40)
+        Label:
+            text: 'Smart Data Cleaner Mobile'
+            bold: True
+            color: 0, 0, 0, 1
+            font_size: '18sp'
+
+    BoxLayout:
+        size_hint_y: None
+        height: dp(40)
+        Button:
+            text: 'Load Selected File(s)'
+            on_press: root.load_files()
+        Button:
+            text: 'Apply Processing'
+            on_press: root.apply_processing()
+        Button:
+            text: 'Save Cleaned CSV'
+            disabled: not root.processed_df_available
+            on_press: root.save_processed_data()
+
+    BoxLayout:
+        size_hint_y: None
+        height: dp(40)
+        Button:
+            text: 'Reset to Downloads'
+            on_press: root.reset_to_download_folder()
+        Label:
+            text: 'Current folder:'
+            size_hint_x: None
+            width: dp(110)
+        Label:
+            text: root.default_path
+            text_size: self.width, None
+            halign: 'left'
+            valign: 'middle'
+
+    BoxLayout:
+        size_hint_y: None
+        height: dp(30)
+        Label:
+            text: root.status_text
+            color: 0, 0, 0, 1
+
+    BoxLayout:
+        size_hint_y: None
+        height: dp(40)
+        CheckBox:
+            id: clean_checkbox
+            active: root.clean
+            on_active: root.clean = self.active
+        Label:
+            text: 'Smart Clean'
+            size_hint_x: None
+            width: dp(110)
+        CheckBox:
+            id: detect_checkbox
+            active: root.detect_types
+            on_active: root.detect_types = self.active
+        Label:
+            text: 'Detect Types'
+            size_hint_x: None
+            width: dp(110)
+        CheckBox:
+            id: report_checkbox
+            active: root.generate_report
+            on_active: root.generate_report = self.active
+        Label:
+            text: 'Generate Report'
+            size_hint_x: None
+            width: dp(120)
+
+    BoxLayout:
+        size_hint_y: None
+        height: dp(40)
+        Label:
+            text: 'Missing strategy:'
+            size_hint_x: None
+            width: dp(130)
+        Spinner:
+            text: root.missing_strategy
+            values: ['drop_rows', 'drop_cols', 'keep']
+            on_text: root.missing_strategy = self.text
+
+    Label:
+        text: 'Selected files:'
+        size_hint_y: None
+        height: dp(28)
+        color: 0, 0, 0, 1
+
+    Label:
+        text: '\n'.join(root.selected_paths) if root.selected_paths else 'No files selected.'
+        text_size: self.width, None
+        size_hint_y: None
+        height: self.texture_size[1] + dp(10)
+
+    Label:
+        text: 'Data statistics:'
+        size_hint_y: None
+        height: dp(28)
+        color: 0, 0, 0, 1
+
+    Label:
+        text: root.stats_text
+        text_size: self.width, None
+        size_hint_y: None
+        height: self.texture_size[1] + dp(10)
+
+    Label:
+        text: 'Data preview:'
+        size_hint_y: None
+        height: dp(28)
+        color: 0, 0, 0, 1
+
+    ScrollView:
+        size_hint_y: 0.3
+        Label:
+            text: root.preview_text
+            text_size: self.width, None
+            size_hint_y: None
+            height: self.texture_size[1]
+            color: 0, 0, 0, 1
+
+    Label:
+        text: 'Report output:'
+        size_hint_y: None
+        height: dp(28)
+        color: 0, 0, 0, 1
+
+    ScrollView:
+        size_hint_y: 0.3
+        Label:
+            text: root.report_text
+            text_size: self.width, None
+            size_hint_y: None
+            height: self.texture_size[1]
+            color: 0, 0, 0, 1
+
+    FileChooserListView:
+        id: filechooser
+        path: root.default_path
+        filters: ['*.csv', '*.xlsx', '*.xls', '*.txt']
+        multiselect: True
+        on_selection: root.set_selected_paths(self.selection)

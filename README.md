@@ -68,6 +68,23 @@ streamlit run app.py
 
 The application will open in your default browser at `http://localhost:8501`
 
+### Android Mobile Version
+
+An Android-ready version of the app is available in the `android/` directory.
+
+- `android/main.py`: Kivy mobile UI entrypoint
+- `android/file_handler.py`: filesystem-based file loading and saving
+- `android/buildozer.spec`: Android packaging configuration
+- `android/README.md`: build and deployment instructions
+
+Run the mobile version locally with:
+
+```bash
+python android/main.py
+```
+
+Package for Android using Buildozer from the `android/` folder.
+
 ### Workflow
 
 1. **Upload Data**
